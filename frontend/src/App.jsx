@@ -65,33 +65,57 @@ function App() {
 
   return (
     <main className="container">
-      <h1>Simple Notes</h1>
+      <section className="app-shell">
+        <header className="topbar">
+          <h1>Notes Board</h1>
+          <p>Capture quick thoughts, tasks, and ideas.</p>
+        </header>
 
-      <form className="note-form" onSubmit={addNote}>
-        <input
-          type="text"
-          placeholder="Title"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-        />
-        <textarea
-          placeholder="Write your note..."
-          value={content}
-          onChange={(e) => setContent(e.target.value)}
-        />
-        <button type="submit">Add Note</button>
-      </form>
+        <form className="note-form" onSubmit={addNote}>
+          <input
+            type="text"
+            placeholder="Note title"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+          />
+          <textarea
+            placeholder="Write your note here..."
+            value={content}
+            onChange={(e) => setContent(e.target.value)}
+          />
+          <button type="submit">Add Note</button>
+        </form>
 
-      {error && <p className="error">{error}</p>}
+        {error && <p className="error">{error}</p>}
 
-      <section className="notes-grid">
-        {notes.map((note) => (
-          <article className="note-card" key={note.id}>
-            <h3>{note.title}</h3>
-            <p>{note.content}</p>
-            <button onClick={() => deleteNote(note.id)}>Delete</button>
-          </article>
-        ))}
+        {notes.length === 0 ? (
+          <section className="empty-state">
+            <h2>No notes yet</h2>
+            <p>Create your first note using the form above.</p>
+          </section>
+        ) : (
+          <section className="notes-grid">
+            {notes.map((note) => (
+              <article className="note-card" key={note.id}>
+                <div className="note-header">
+                  <h3>{note.title}</h3>
+                  <button
+                    className="delete-btn"
+                    onClick={() => deleteNote(note.id)}
+                  >
+                    Delete
+                  </button>
+                </div>
+                <p>{note.content}</p>
+                <small>
+                  {note.created_at
+                    ? new Date(note.created_at).toLocaleString()
+                    : "Saved"}
+                </small>
+              </article>
+            ))}
+          </section>
+        )}
       </section>
     </main>
   );
