@@ -4,11 +4,12 @@ import sqlite3 from "sqlite3";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const DB_PATH = process.env.DB_PATH || "notes.db";
 
 app.use(cors());
 app.use(express.json());
 
-const db = new sqlite3.Database("notes.db", (err) => {
+const db = new sqlite3.Database(DB_PATH, (err) => {
   if (err) {
     console.error("Failed to open database:", err.message);
     process.exit(1);
